@@ -1,0 +1,23 @@
+{
+  "version": 3,
+  "builds": [
+    {
+      "src": "*.html",
+      "use": "@netlify/plugin-nextjs"
+    },
+    {
+      "src": "*.js",
+      "use": "@netlify/plugin-nextjs"
+    }
+  ],
+  "functions": {
+    "directory": "functions"
+  },
+  "redirects": [
+    {
+      "from": "/*",
+      "to": "/index.html",
+      "status": 200
+    }
+  ]
+}

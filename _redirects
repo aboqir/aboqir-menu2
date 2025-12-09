@@ -1,0 +1,14 @@
+# Netlify Redirects Configuration
+# Route all requests to appropriate handlers
+
+# API routes
+/api/*                   /.netlify/functions/:splat   200
+
+# Service Worker routes
+/sw.js                   /sw.js                       200
+
+# Web app manifest
+/manifest.json           /manifest.json               200
+
+# All other routes go to index.html (for SPA)
+/*                       /index.html                  200

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فحص PWA - مطعم أبو قير</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', Arial, sans-serif;
+            background: linear-gradient(135deg, #0a0a1e 0%, #1a1a3e 100%);
+            color: white;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: rgba(255, 107, 0, 0.1);
+            border: 2px solid #ff6b00;
+            border-radius: 12px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #ff6b00;
+        }
+
+        .header p {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .status-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 107, 0, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .status-card:hover {
+            border-color: #ff6b00;
+            background: rgba(255, 107, 0, 0.1);
+        }
+
+        .status-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .status-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .status-icon.active {
+            background: #00ff00;
+            color: #000;
+        }
+
+        .status-icon.inactive {
+            background: #ff6b00;
+            color: white;
+        }
+
+        .status-icon.error {
+            background: #ff0000;
+            color: white;
+        }
+
+        .status-text {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+        }
+
+        .status-text strong {
+            color: #00ff00;
+        }
+
+        .status-text.error {
+            color: #ff6b00;
+        }
+
+        .features {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(0, 255, 255, 0.3);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .features h2 {
+            color: #00ffff;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            padding: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-list li:before {
+            content: "✓";
+            color: #00ff00;
+            font-weight: bold;
+            font-size: 16px;
+            min-width: 20px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Cairo', Arial, sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff6b00, #ff8c00);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 107, 0, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #00ffff, #0099ff);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 255, 255, 0.4);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ff6b00, #ff0000);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 107, 0, 0.6);
+        }
+
+        .cache-info {
+            background: rgba(255, 255, 255, 0.02);
+            border-left: 4px solid #00ff00;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 15px;
+        }
+
+        .cache-info code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #00ffff;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+        }
+
+        @media (max-width: 640px) {
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .status-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 فحص PWA - مطعم أبو قير</h1>
+            <p>تحقق من حالة التطبيق التدريجي</p>
+        </div>
+
+        <div class="status-grid">
+            <div class="status-card">
+                <h3>
+                    <span class="status-icon" id="service-worker-icon">?</span>
+                    Service Worker
+                </h3>
+                <div class="status-text" id="service-worker-status">جاري الفحص...</div>
+            </div>
+
+            <div class="status-card">
+                <h3>
+                    <span class="status-icon" id="manifest-icon">?</span>
+                    Manifest
+                </h3>
+                <div class="status-text" id="manifest-status">جاري الفحص...</div>
+            </div>
+
+            <div class="status-card">
+                <h3>
+                    <span class="status-icon" id="connection-icon">?</span>
+                    الاتصال
+                </h3>
+                <div class="status-text" id="connection-status">جاري الفحص...</div>
+            </div>
+
+            <div class="status-card">
+                <h3>
+                    <span class="status-icon" id="installable-icon">?</span>
+                    التثبيت
+                </h3>
+                <div class="status-text" id="installable-status">جاري الفحص...</div>
+            </div>
+
+            <div class="status-card">
+                <h3>
+                    <span class="status-icon" id="https-icon">?</span>
+                    HTTPS
+                </h3>
+                <div class="status-text" id="https-status">جاري الفحص...</div>
+            </div>
+
+            <div class="status-card">
+                <h3>
+                    <span class="status-icon" id="cache-icon">?</span>
+                    Cache Storage
+                </h3>
+                <div class="status-text" id="cache-status">جاري الفحص...</div>
+            </div>
+        </div>
+
+        <div class="features">
+            <h2>✨ مميزات PWA المفعّلة</h2>
+            <ul class="feature-list">
+                <li>تثبيت على الشاشة الرئيسية</li>
+                <li>العمل بدون إنترنت (Offline Support)</li>
+                <li>تحميل سريع من Cache</li>
+                <li>تحديثات تلقائية</li>
+                <li>أيقونة وشاشة بداية مخصصة</li>
+                <li>واجهة standalone منفصلة</li>
+                <li>دعم تصميم متجاوب (Responsive)</li>
+                <li>تشفير HTTPS</li>
+            </ul>
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn btn-primary" onclick="checkPWA()">🔍 إعادة الفحص</button>
+            <button class="btn btn-secondary" onclick="viewCache()">💾 عرض Cache</button>
+            <button class="btn btn-secondary" onclick="clearCache()">🗑️ مسح Cache</button>
+            <a href="index.html" class="btn btn-primary">🏠 العودة للصفحة الرئيسية</a>
+        </div>
+
+        <div class="footer">
+            <p>PWA Status Checker v1.0 | مطعم أبو قير 🍽️</p>
+        </div>
+    </div>
+
+    <script>
+        // Check PWA Support
+        async function checkPWA() {
+            console.log('🔍 Checking PWA Status...');
+
+            // Check Service Worker
+            checkServiceWorker();
+
+            // Check Manifest
+            checkManifest();
+
+            // Check Connection
+            checkConnection();
+
+            // Check HTTPS
+            checkHTTPS();
+
+            // Check Cache Storage
+            checkCacheStorage();
+
+            // Check if installable
+            checkInstallable();
+        }
+
+        function checkServiceWorker() {
+            const icon = document.getElementById('service-worker-icon');
+            const status = document.getElementById('service-worker-status');
+
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.getRegistrations().then(registrations => {
+                    if (registrations.length > 0) {
+                        icon.className = 'status-icon active';
+                        status.innerHTML = `<strong>✓ مثبّت</strong><br>
+                        ${registrations.length} Service Worker(s) نشط<br>
+                        <div class="cache-info">Scope: ${registrations[0].scope}</div>`;
+                    } else {
+                        icon.className = 'status-icon inactive';
+                        status.innerHTML = '<strong>⚠ غير مثبّت</strong><br>سيتم تثبيته عند إعادة التحميل';
+                    }
+                });
+            } else {
+                icon.className = 'status-icon error';
+                status.innerHTML = '<strong>✗ غير مدعوم</strong><br>متصفحك لا يدعم Service Workers';
+            }
+        }
+
+        function checkManifest() {
+            const icon = document.getElementById('manifest-icon');
+            const status = document.getElementById('manifest-status');
+
+            fetch('manifest.json').then(response => {
+                if (response.ok) {
+                    icon.className = 'status-icon active';
+                    status.innerHTML = '<strong>✓ موجود</strong><br>manifest.json متاح';
+                } else {
+                    throw new Error('Not found');
+                }
+            }).catch(error => {
+                icon.className = 'status-icon error';
+                status.innerHTML = '<strong>✗ غير موجود</strong><br>manifest.json غير متاح';
+            });
+        }
+
+        function checkConnection() {
+            const icon = document.getElementById('connection-icon');
+            const status = document.getElementById('connection-status');
+
+            if (navigator.onLine) {
+                icon.className = 'status-icon active';
+                status.innerHTML = '<strong>✓ متصل</strong><br>الإنترنت متاح';
+            } else {
+                icon.className = 'status-icon inactive';
+                status.innerHTML = '<strong>⚠ بدون اتصال</strong><br>وضع بدون إنترنت نشط';
+            }
+        }
+
+        function checkHTTPS() {
+            const icon = document.getElementById('https-icon');
+            const status = document.getElementById('https-status');
+
+            if (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+                icon.className = 'status-icon active';
+                status.innerHTML = '<strong>✓ آمن</strong><br>HTTPS مفعّل أو localhost';
+            } else {
+                icon.className = 'status-icon error';
+                status.innerHTML = '<strong>✗ غير آمن</strong><br>يجب استخدام HTTPS في الإنتاج';
+            }
+        }
+
+        function checkInstallable() {
+            const icon = document.getElementById('installable-icon');
+            const status = document.getElementById('installable-status');
+
+            if ('serviceWorker' in navigator && 'PushManager' in window) {
+                icon.className = 'status-icon active';
+                status.innerHTML = '<strong>✓ قابل للتثبيت</strong><br>يمكن تثبيت التطبيق على الشاشة الرئيسية';
+            } else {
+                icon.className = 'status-icon inactive';
+                status.innerHTML = '<strong>⚠ ربما غير قابل للتثبيت</strong><br>تحقق من المتصفح والإتصال';
+            }
+        }
+
+        function checkCacheStorage() {
+            const icon = document.getElementById('cache-icon');
+            const status = document.getElementById('cache-status');
+
+            if ('caches' in window) {
+                caches.keys().then(cacheNames => {
+                    if (cacheNames.length > 0) {
+                        icon.className = 'status-icon active';
+                        let cacheList = cacheNames.join(', ');
+                        status.innerHTML = `<strong>✓ متاح</strong><br>
+                        ${cacheNames.length} cache(s)<br>
+                        <div class="cache-info">${cacheList}</div>`;
+                    } else {
+                        icon.className = 'status-icon inactive';
+                        status.innerHTML = '<strong>⚠ فارغ</strong><br>لا توجد بيانات مخزنة مؤقتاً بعد';
+                    }
+                });
+            } else {
+                icon.className = 'status-icon error';
+                status.innerHTML = '<strong>✗ غير مدعوم</strong><br>متصفحك لا يدعم Cache Storage';
+            }
+        }
+
+        async function viewCache() {
+            if ('caches' in window) {
+                const cacheNames = await caches.keys();
+                console.log('📦 Caches Available:', cacheNames);
+                for (const cacheName of cacheNames) {
+                    const cache = await caches.open(cacheName);
+                    const keys = await cache.keys();
+                    console.log(`\n📂 Cache: ${cacheName}`);
+                    console.log(`   Files: ${keys.length}`);
+                    keys.forEach(request => console.log(`   - ${request.url}`));
+                }
+                alert(`📦 ${cacheNames.length} cache(s) متاحة\nتحقق من Console للتفاصيل (F12)`);
+            }
+        }
+
+        async function clearCache() {
+            if (confirm('هل تريد مسح جميع البيانات المخزنة مؤقتاً؟')) {
+                if ('caches' in window) {
+                    const cacheNames = await caches.keys();
+                    for (const cacheName of cacheNames) {
+                        await caches.delete(cacheName);
+                        console.log(`🗑️ Deleted cache: ${cacheName}`);
+                    }
+                    alert('✓ تم مسح Cache بنجاح');
+                    checkPWA();
+                }
+            }
+        }
+
+        // Run checks on page load
+        window.addEventListener('load', checkPWA);
+
+        // Listen for online/offline events
+        window.addEventListener('online', () => {
+            console.log('✅ Back online');
+            checkConnection();
+        });
+
+        window.addEventListener('offline', () => {
+            console.log('⚠️ Went offline');
+            checkConnection();
+        });
+    </script>
+</body>
+</html>

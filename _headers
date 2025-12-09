@@ -1,0 +1,48 @@
+# Netlify Headers Configuration
+
+# Service Worker headers
+/sw.js
+  Cache-Control: no-cache, no-store, must-revalidate
+  Service-Worker-Allowed: /
+
+# Manifest headers
+/manifest.json
+  Content-Type: application/manifest+json; charset=utf-8
+  Cache-Control: no-cache
+
+# HTML files - no cache
+/*.html
+  Cache-Control: no-cache, no-store, must-revalidate
+  Content-Type: text/html; charset=utf-8
+
+# CSS & JS files - long cache with versioning
+/css/*
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Image files - long cache
+/images/*
+/audio/*
+  Cache-Control: public, max-age=31536000
+
+# Security headers
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  X-XSS-Protection: 1; mode=block
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+
+# CORS headers
+/js/*
+/css/*
+/images/*
+  Access-Control-Allow-Origin: *
+
+# PWA headers
+/manifest.json
+  Access-Control-Allow-Origin: *
+
+# Compression
+/*
+  Content-Encoding: gzip

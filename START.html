@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌊 مطعم أبو قير - الترحيب 🌊</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            height: 100%;
+            background: linear-gradient(135deg, #000 0%, #1a1a2e 50%, #16213e 100%);
+            font-family: 'Cairo', 'Arial', sans-serif;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        
+        .stars {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        
+        .container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            padding: 2rem;
+        }
+        
+        .welcome {
+            text-align: center;
+            animation: fadeInDown 1s ease-out;
+        }
+        
+        .emoji {
+            font-size: 4rem;
+            margin: 1rem 0;
+            animation: bounce 2s infinite;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            color: #ff6b00;
+            text-shadow: 0 0 30px #ff6b00, 0 0 60px #00ffff;
+            margin: 1rem 0;
+            letter-spacing: 2px;
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            color: #00ffff;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+        
+        .description {
+            max-width: 600px;
+            background: rgba(20, 20, 50, 0.8);
+            border: 2px solid #ff6b00;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+            max-width: 900px;
+        }
+        
+        .feature {
+            background: rgba(255, 107, 0, 0.1);
+            border: 2px solid #ff6b00;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .feature:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(255, 107, 0, 0.5);
+            background: rgba(255, 107, 0, 0.2);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .feature-title {
+            color: #ff6b00;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 700;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: #ff6b00;
+            color: #000;
+        }
+        
+        .btn-primary:hover {
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 107, 0, 0.6);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: #00ffff;
+            border: 2px solid #00ffff;
+        }
+        
+        .btn-secondary:hover {
+            background: #00ffff;
+            color: #000;
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.4);
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+            max-width: 700px;
+        }
+        
+        .stat {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(0, 255, 255, 0.1);
+            border-radius: 10px;
+            border: 1px solid #00ffff;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            color: #ff6b00;
+            font-weight: 700;
+        }
+        
+        .stat-label {
+            color: #00ffff;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+        
+        .footer {
+            position: absolute;
+            bottom: 2rem;
+            text-align: center;
+            width: 100%;
+            color: #ff6b00;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .emoji {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    
+    <div class="container">
+        <div class="welcome">
+            <div class="emoji">🌊</div>
+            
+            <h1>مطعم أبو قير</h1>
+            <div class="subtitle">المنيو الإلكتروني الفاخر</div>
+            
+            <div class="description">
+                <p style="margin-bottom: 1rem;">
+                    🚀 موقع منيو حديث وسريع وشيك!
+                </p>
+                <p>
+                    مصمم خصيصاً لمطعم أبو قير - أفضل المأكولات البحرية الطازجة
+                </p>
+            </div>
+            
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-number">45</div>
+                    <div class="stat-label">طبق كامل</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">لغات</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">ريسبونسيف</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">⚡</div>
+                    <div class="stat-label">سريع جداً</div>
+                </div>
+            </div>
+            
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">🎬</div>
+                    <div class="feature-title">شاشة بداية</div>
+                    <p>فخمة جداً مع فيديو خلفي</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">🍽️</div>
+                    <div class="feature-title">45 طبق</div>
+                    <p>أسماك • جمبري • فيليه • وجبات</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">🔍</div>
+                    <div class="feature-title">فلاتر متقدمة</div>
+                    <p>بحث سريع وسهل</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">📱</div>
+                    <div class="feature-title">ريسبونسيف</div>
+                    <p>يعمل على جميع الأجهزة</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">🌐</div>
+                    <div class="feature-title">6 لغات</div>
+                    <p>عربي • إنجليزي • صيني • إسباني • ألماني • فرنسي</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">⚡</div>
+                    <div class="feature-title">سريع جداً</div>
+                    <p>بدون لاج أو تأخير</p>
+                </div>
+            </div>
+            
+            <div class="buttons">
+                <a href="index.html" class="btn btn-primary">
+                    ▶️ افتح المنيو الآن
+                </a>
+                <a href="README.md" class="btn btn-secondary">
+                    📖 اقرأ الدليل
+                </a>
+                <a href="https://wa.me/20116491324" class="btn btn-primary" target="_blank">
+                    💬 اطلب عبر واتساب
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>تم الإنشاء بحب ❤️ لمطعم أبو قير</p>
+        <p style="font-size: 0.9rem; margin-top: 0.5rem;">أفضل مأكولات بحرية طازجة في مصر 🇪🇬</p>
+    </div>
+    
+    <script>
+        // إنشاء نجوم متحركة
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 50; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.width = Math.random() * 3 + 'px';
+            star.style.height = star.style.width;
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+    </script>
+</body>
+</html>

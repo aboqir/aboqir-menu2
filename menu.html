@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="منيو إلكتروني فاخر لمطعم أبو قير للأسماك والمأكولات البحرية">
+    <meta name="theme-color" content="#ff6b00">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="أبو قير">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%230a0a1e' width='192' height='192'/><text x='50%' y='50%' font-size='120' fill='%23ff6b00' text-anchor='middle' dominant-baseline='middle' font-family='Cairo'>🍽️</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%230a0a1e' width='192' height='192'/><text x='50%' y='50%' font-size='120' fill='%23ff6b00' text-anchor='middle' dominant-baseline='middle' font-family='Cairo'>🍽️</text></svg>">
+    <title>مطعم أبو قير</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/menu-header.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/dishes-grid.css">
+    <link rel="stylesheet" href="css/popup.css">
+    <link rel="stylesheet" href="css/buttons.css">
+</head>
+<body>
+
+    <!-- شاشة اختيار اللغة -->
+    <div id="langScreen">
+        <video id="langVideo" autoplay muted loop playsinline>
+            <source src="images/background_video.mp4" type="video/mp4">
+        </video>
+        <div class="lang-overlay"></div>
+        <h1 class="lang-title">🌊 قادم الفيديو 🌊</h1>
+        <div class="lang-grid">
+            <button class="lang-btn" data-lang="ar">🇪🇬 العربية</button>
+            <button class="lang-btn" data-lang="en">🇬🇧 English</button>
+            <button class="lang-btn" data-lang="zh">🇨🇳 中文</button>
+            <button class="lang-btn" data-lang="es">🇪🇸 Español</button>
+            <button class="lang-btn" data-lang="de">🇩🇪 Deutsch</button>
+            <button class="lang-btn" data-lang="fr">🇫🇷 Français</button>
+        </div>
+    </div>
+
+    <!-- المنيو الرئيسي -->
+    <div id="mainApp">
+        <video autoplay muted loop playsinline id="bgVideo">
+            <source src="images/background_video.mp4" type="video/mp4">
+        </video>
+        <div class="overlay"></div>
+
+        <button id="menuToggle">Menu</button>
+
+        <header>
+            <h1>🐟 مطعم أبو قير 🦐</h1>
+            <p>أطازج وأحلى مأكولات بحرية يوميًا</p>
+        </header>
+
+        <div class="container">
+            <aside id="sidebar">
+                <div class="filter-group">
+                    <h3>🐠 الفئة</h3>
+                    <button class="filter-btn active" data-type="all">🎯 الكل</button>
+                    <button class="filter-btn" data-type="fish">🐟 الأسماك</button>
+                    <button class="filter-btn" data-type="shrimp">🦐 الجمبري</button>
+                    <button class="filter-btn" data-type="fillet">✂️ الفيليه</button>
+                    <button class="filter-btn" data-type="meals">🍱 الوجبات</button>
+                    <button class="filter-btn" data-type="sandwich">🥪 السندوتشات</button>
+                    <button class="filter-btn" data-type="salad">🥗 السلطات</button>
+                </div>
+                <div class="filter-group">
+                    <h3>👨‍🍳 طريقة التسوية</h3>
+                    <button class="filter-btn" data-filter="radda">🧂 ردة</button>
+                    <button class="filter-btn" data-filter="zait">🍋 زيت وليمون</button>
+                    <button class="filter-btn" data-filter="singary">🌶️ سنجاري</button>
+                    <button class="filter-btn" data-filter="maqly">🍳 مقلي</button>
+                    <button class="filter-btn" data-filter="mashwy">🔥 مشوي</button>
+                </div>
+            </aside>
+
+            <main id="menuGrid"></main>
+        </div>
+
+        <!-- Popup -->
+        <div id="popup">
+            <div class="popup-content">
+                <span class="close-popup">×</span>
+                <h2 id="popupTitle"></h2>
+                <img id="popupRaw" class="raw-img">
+                <div class="cooked-grid" id="cookedGrid"></div>
+                <div class="nutrition" id="popupNutrition"></div>
+            </div>
+        </div>
+
+        <a href="https://wa.me/20116491324" id="whatsappBtn">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- أصوات اللغات -->
+    <audio id="audio-ar" src="audio/ar.mp3"></audio>
+    <audio id="audio-en" src="audio/en.mp3"></audio>
+    <audio id="audio-zh" src="audio/zh.mp3"></audio>
+    <audio id="audio-es" src="audio/es.mp3"></audio>
+    <audio id="audio-de" src="audio/de.mp3"></audio>
+    <audio id="audio-fr" src="audio/fr.mp3"></audio>
+
+    <script src="js/dishes.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/pwa-helper.js"></script>
+
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(reg => {
+                        console.log('✅ Service Worker registered successfully:', reg.scope);
+                        // Check for updates periodically
+                        setInterval(() => reg.update(), 60000);
+                    })
+                    .catch(err => {
+                        console.log('❌ Service Worker registration failed:', err);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>

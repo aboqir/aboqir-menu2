@@ -1,0 +1,132 @@
+/* 💬 تنسيق البوب أب والمعلومات الغذائية */
+
+#popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.98);
+    z-index: 999;
+    padding: 1rem;
+    overflow-y: auto;
+    animation: fadeIn 0.3s ease;
+}
+
+.popup-content {
+    max-width: 95%;
+    width: 100%;
+    max-height: 90vh;
+    margin: 2rem auto;
+    background: var(--dark-bg);
+    padding: 2rem 1.5rem;
+    border-radius: 25px;
+    border: 3px solid var(--accent);
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
+}
+
+.close-popup {
+    position: absolute;
+    top: 0.8rem;
+    right: 1rem;
+    font-size: 3rem;
+    color: var(--accent);
+    cursor: pointer;
+    transition: all 0.3s;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.close-popup:hover {
+    transform: rotate(90deg) scale(1.2);
+    text-shadow: 0 0 20px var(--accent);
+}
+
+#popupTitle {
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+    text-align: center;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    text-shadow: 0 0 15px var(--accent);
+}
+
+#popupRaw {
+    width: 100%;
+    max-height: 350px;
+    object-fit: contain;
+    border-radius: 18px;
+    margin: 2rem 0;
+    border: 4px solid var(--accent);
+    box-shadow: 0 10px 30px rgba(255, 107, 0, 0.3);
+}
+
+.cooked-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1.2rem;
+    margin: 2rem 0;
+}
+
+.cooked-item {
+    text-align: center;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.cooked-item img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 3px solid var(--accent);
+    transition: all 0.3s;
+}
+
+.cooked-item:hover img {
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(255, 107, 0, 0.5);
+    filter: brightness(1.1);
+}
+
+.cooked-item p {
+    text-align: center;
+    margin-top: 0.8rem;
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+/* المعلومات الغذائية */
+.nutrition {
+    background: rgba(255, 107, 0, 0.2);
+    padding: 1.5rem;
+    border-radius: 15px;
+    font-size: 1.15rem;
+    text-align: center;
+    border: 2px solid var(--accent);
+    color: var(--highlight);
+    font-weight: 700;
+    margin-top: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .popup-content {
+        padding: 1.5rem 1rem;
+    }
+    
+    #popupTitle {
+        font-size: 1.8rem;
+    }
+    
+    .cooked-grid {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 1rem;
+    }
+    
+    .cooked-item img {
+        height: 120px;
+    }
+}

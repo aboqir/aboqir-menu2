@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل الاستخدام - مطعم أبو قير</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #000 0%, #1a1a2e 100%);
+            color: #fff;
+            padding: 2rem;
+            line-height: 1.8;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(20, 20, 50, 0.8);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 3px solid #ff6b00;
+        }
+        
+        h1, h2, h3 {
+            color: #ff6b00;
+            margin: 1.5rem 0 1rem;
+            text-shadow: 0 0 20px rgba(255, 107, 0, 0.5);
+        }
+        
+        h1 {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 2rem;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            border-bottom: 2px solid #ff6b00;
+            padding-bottom: 0.8rem;
+        }
+        
+        h3 {
+            font-size: 1.3rem;
+        }
+        
+        .section {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: rgba(0, 0, 0, 0.4);
+            border-right: 4px solid #00ffff;
+            border-radius: 10px;
+        }
+        
+        .step {
+            margin: 1rem 0;
+            padding: 1rem;
+            background: rgba(255, 107, 0, 0.1);
+            border-radius: 8px;
+        }
+        
+        .highlight {
+            color: #00ffff;
+            font-weight: 700;
+        }
+        
+        ul, ol {
+            margin-right: 1.5rem;
+            margin-top: 1rem;
+        }
+        
+        li {
+            margin: 0.8rem 0;
+        }
+        
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .feature-item {
+            background: rgba(255, 107, 0, 0.15);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid #ff6b00;
+        }
+        
+        .feature-item strong {
+            color: #00ffff;
+        }
+        
+        .button {
+            display: inline-block;
+            background: #ff6b00;
+            color: #000;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s;
+            margin: 1rem 0.5rem 0 0;
+        }
+        
+        .button:hover {
+            background: #00ffff;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.4);
+        }
+        
+        .warning {
+            background: rgba(255, 107, 0, 0.2);
+            border-left: 4px solid #ff6b00;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        
+        .success {
+            background: rgba(0, 255, 0, 0.2);
+            border-left: 4px solid #00ff00;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 2px solid #ff6b00;
+            color: #00ffff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌊 مطعم أبو قير 🌊</h1>
+        <h2 style="text-align: center; border: none; margin-top: 0;">دليل الاستخدام السريع</h2>
+        
+        <div class="section">
+            <h2>🚀 البدء السريع</h2>
+            <div class="success">
+                <strong>✅ الموقع جاهز للعمل الفوري!</strong>
+                <p style="margin-top: 0.5rem;">لا تحتاج لأي تثبيت أو إعدادات معقدة. فقط افتح الملفات وابدأ!</p>
+            </div>
+            
+            <h3>الخطوات:</h3>
+            <div class="step">
+                <strong>1️⃣ افتح الموقع</strong>
+                <p>اضغط على ملف <span class="highlight">index.html</span> لتشغيل الموقع</p>
+            </div>
+            
+            <div class="step">
+                <strong>2️⃣ اختر اللغة</strong>
+                <p>اختر من 6 لغات مختلفة 🇪🇬 🇬🇧 🇨🇳 🇪🇸 🇩🇪 🇫🇷</p>
+            </div>
+            
+            <div class="step">
+                <strong>3️⃣ استمع للصوت</strong>
+                <p>سيتم تشغيل صوت تحية اللغة المختارة تلقائياً 🔊</p>
+            </div>
+            
+            <div class="step">
+                <strong>4️⃣ ادخل المنيو</strong>
+                <p>بعد ثانيتين ستنتقل تلقائياً لقائمة الأطباق 🍽️</p>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>📱 واجهة المنيو</h2>
+            
+            <h3>🔍 البحث والفلترة</h3>
+            <p>استخدم الفلاتر على يسار الشاشة:</p>
+            <ul>
+                <li><span class="highlight">الفئات:</span> 🐟 أسماك • 🦐 جمبري • ✂️ فيليه • 🍱 وجبات • 🥪 سندوتشات • 🥗 سلطات</li>
+                <li><span class="highlight">طرق التسوية:</span> 🧂 ردة • 🍋 زيت • 🌶️ سنجاري • 🍳 مقلي • 🔥 مشوي</li>
+            </ul>
+            
+            <h3>🍽️ اختيار الطبق</h3>
+            <p>اضغط على أي كارت لترى:</p>
+            <ul>
+                <li>📷 صورة الطبق النيئة</li>
+                <li>🍳 صور جميع طرق التسوية</li>
+                <li>📊 معلومات البروتين والسعرات</li>
+            </ul>
+            
+            <h3>💬 الطلب</h3>
+            <p>اضغط على زر <span class="highlight">واتساب الأخضر</span> في الزاوية اليمنى السفلى للطلب الفوري</p>
+        </div>
+        
+        <div class="section">
+            <h2>✨ المميزات الرئيسية</h2>
+            
+            <div class="feature-list">
+                <div class="feature-item">
+                    <strong>⚡ سرعة فائقة</strong>
+                    <p>موقع خفيف وسريع بدون بطء أو لاج</p>
+                </div>
+                
+                <div class="feature-item">
+                    <strong>📱 ريسبونسيف</strong>
+                    <p>يعمل مثالياً على الموبايل والتابلت والكمبيوتر</p>
+                </div>
+                
+                <div class="feature-item">
+                    <strong>🌐 متعدد اللغات</strong>
+                    <p>6 لغات مع صوت لكل لغة</p>
+                </div>
+                
+                <div class="feature-item">
+                    <strong>📊 معلومات كاملة</strong>
+                    <p>كل طبق مع تفاصيل البروتين والسعرات</p>
+                </div>
+                
+                <div class="feature-item">
+                    <strong>🎨 تصميم فاخر</strong>
+                    <p>واجهة حديثة مع فيديو خلفية بحري</p>
+                </div>
+                
+                <div class="feature-item">
+                    <strong>🔔 تنبيهات ذكية</strong>
+                    <p>ملونة وواضحة عند الضغط على العناصر</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>📋 قائمة الأطباق الكاملة</h2>
+            
+            <h3>🐟 الأسماك (20 نوع)</h3>
+            <p>بلطي • بوري • دنيس • قاروص • هامور • شعور • مرجان • قشر بياض • لوت • ناجل • شريفة • وقار • باربوني • ماكارونا • كابوريا • ثعبان البحر • بلح البحر • بطارخ • كابوريا لحم • سبيط</p>
+            
+            <h3>🦐 الجمبري (3 أطباق)</h3>
+            <p>جمبري لحم • جمبري قشر • كفتة جمبري</p>
+            
+            <h3>✂️ الفيليه (3 أطباق)</h3>
+            <p>فيليه قشر بياض • فيليه بلطي • فيليه وقار</p>
+            
+            <h3>🍱 الوجبات والأرز (4 أطباق)</h3>
+            <p>وجبة جمبري وسبيط • أرز جمبري • أرز سي فود • وجبة سوبر</p>
+            
+            <h3>🥪 السندوتشات (13 نوع)</h3>
+            <p>جميع أنواع الشطائر المختلفة الفينو والبلدي والمقلي والمشوي</p>
+            
+            <h3>🥗 السلطات (2 نوع)</h3>
+            <p>سلطة طحينة • بابا غنوج</p>
+        </div>
+        
+        <div class="section">
+            <h2>⚙️ إعدادات متقدمة</h2>
+            
+            <div class="warning">
+                <strong>⚠️ ملاحظة مهمة:</strong>
+                <p>السايدبار يفتح تلقائياً على اليسار. إغلقه بالضغط خارجه أو على أيقونة الإغلاق</p>
+            </div>
+            
+            <h3>تخزين البيانات</h3>
+            <p>الموقع يحفظ اللغة المختارة تلقائياً، بحيث لا تضطر لاختيارها مرة أخرى في نفس الجلسة</p>
+        </div>
+        
+        <div class="section">
+            <h2>🎯 نصائح مهمة</h2>
+            
+            <ul>
+                <li>✅ استخدم الفلاتر للعثور على الطبق المفضل لديك بسرعة</li>
+                <li>✅ اضغط على أي طبق لترى صور مختلفة لطرق التسوية</li>
+                <li>✅ تحقق من معلومات البروتين والسعرات الحرارية</li>
+                <li>✅ استخدم واتساب للطلب الفوري والموثوق</li>
+                <li>✅ الموقع يعمل بدون إنترنت بعد التحميل الأول</li>
+                <li>✅ اختبر الموقع على أجهزة مختلفة</li>
+            </ul>
+        </div>
+        
+        <div class="section">
+            <h2>🔧 استكشاف الأخطاء</h2>
+            
+            <h3>الصوت لا يعمل؟</h3>
+            <ul>
+                <li>تأكد من أن الصوت مفعل في متصفحك</li>
+                <li>يجب أن تضغط على زر اللغة لتشغيل الصوت</li>
+                <li>بعض المتصفحات تتطلب تفاعلاً أولاً</li>
+            </ul>
+            
+            <h3>الفيديو لا يحمل؟</h3>
+            <ul>
+                <li>تأكد من وجود ملف <span class="highlight">background_video.mp4</span> في مجلد images</li>
+                <li>تحقق من سرعة الإنترنت</li>
+                <li>حاول تحديث الصفحة</li>
+            </ul>
+            
+            <h3>الصور لا تظهر؟</h3>
+            <ul>
+                <li>تأكد من وجود المجلدات الصحيحة (images/fish_raw, fish_cooked, إلخ)</li>
+                <li>تحقق من أسماء الملفات بشكل صحيح</li>
+                <li>حاول مسح الكاش وتحديث الصفحة</li>
+            </ul>
+        </div>
+        
+        <div class="section">
+            <h2>📞 معلومات التواصل</h2>
+            <p style="font-size: 1.2rem; margin: 1rem 0;">
+                <a href="https://wa.me/20116491324" class="button">
+                    💬 اطلب عبر واتساب الآن
+                </a>
+                <a href="index.html" class="button">
+                    🍽️ افتح المنيو
+                </a>
+            </p>
+        </div>
+        
+        <footer>
+            <p>تم إنشاء هذا الموقع بحب ❤️ لمطعم أبو قير</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem;">أفضل المأكولات البحرية الطازجة في مصر 🇪🇬</p>
+        </footer>
+    </div>
+</body>
+</html>

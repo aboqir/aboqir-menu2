@@ -1,0 +1,86 @@
+/* 📌 تنسيق القائمة الجانبية والفلاتر */
+
+#sidebar {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 85%;
+    max-width: 340px;
+    height: 100%;
+    background: rgba(10, 10, 35, 0.98);
+    z-index: 100;
+    padding: 7rem 1.5rem 2rem;
+    transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow-y: auto;
+    box-shadow: -5px 0 30px rgba(0, 0, 0, 0.8);
+    border-right: 3px solid var(--accent);
+}
+
+#sidebar.open {
+    right: 0;
+}
+
+.filter-group {
+    margin-bottom: 2rem;
+}
+
+.filter-group h3 {
+    color: var(--accent);
+    margin: 1.5rem 0 1rem;
+    font-size: 1.2rem;
+    text-align: center;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 0.8rem;
+}
+
+.filter-btn {
+    display: block;
+    width: 100%;
+    padding: 1rem;
+    margin: 0.6rem 0;
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    color: white;
+    cursor: pointer;
+    text-align: center;
+    font-size: 1rem;
+    transition: all 0.3s;
+    font-weight: 600;
+}
+
+.filter-btn:hover {
+    background: rgba(255, 107, 0, 0.2);
+    border-color: var(--accent);
+}
+
+.filter-btn.active {
+    background: var(--accent);
+    border-color: white;
+    transform: scale(1.03);
+    font-weight: 800;
+    color: #000;
+}
+
+.container {
+    display: flex;
+    position: relative;
+    z-index: 1;
+}
+
+@media (max-width: 768px) {
+    #sidebar {
+        max-width: 85%;
+        padding: 6rem 1rem 1rem;
+    }
+    
+    .filter-group h3 {
+        font-size: 1rem;
+        margin: 1rem 0 0.8rem;
+    }
+    
+    .filter-btn {
+        padding: 0.8rem;
+        font-size: 0.9rem;
+    }
+}

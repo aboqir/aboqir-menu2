@@ -1,0 +1,155 @@
+/* 🍽️ تنسيق صفحة المنيو الرئيسية */
+
+/* شاشة اختيار اللغة */
+#langScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+#langVideo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(15px) brightness(0.4);
+}
+
+.lang-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0,0,0,0.85), rgba(0,30,60,0.75));
+}
+
+.lang-title {
+    font-size: clamp(2.5rem, 8vw, 6rem);
+    font-weight: 900;
+    color: var(--accent);
+    text-shadow: 0 0 60px var(--accent), 0 0 120px var(--blue);
+    margin-bottom: 2.5rem;
+    animation: glow 3s infinite alternate;
+    z-index: 10;
+    letter-spacing: 3px;
+}
+
+.lang-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    width: 95%;
+    max-width: 850px;
+    z-index: 10;
+}
+
+.lang-btn {
+    padding: 1.2rem 0.8rem;
+    font-size: clamp(1rem, 2.5vw, 1.8rem);
+    font-weight: 700;
+    background: rgba(255, 107, 0, 0.25);
+    border: 3px solid var(--accent);
+    border-radius: 25px;
+    color: white;
+    cursor: pointer;
+    backdrop-filter: blur(20px);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.lang-btn:hover {
+    transform: scale(1.1) translateY(-3px);
+    background: var(--accent);
+    box-shadow: 0 20px 50px rgba(255, 107, 0, 0.6), 0 0 20px var(--blue);
+}
+
+/* المنيو الرئيسي */
+#mainApp {
+    display: none;
+    min-height: 100vh;
+    position: relative;
+}
+
+#bgVideo {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    opacity: 0.5;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.92), rgba(0, 30, 60, 0.85));
+    z-index: -1;
+}
+
+/* الرأس */
+header {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(15px);
+    border-bottom: 3px solid var(--accent);
+    position: relative;
+    z-index: 50;
+}
+
+header h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 20px var(--accent);
+}
+
+header p {
+    font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+    opacity: 0.9;
+    color: var(--highlight);
+}
+
+/* زر القائمة الهامبرجر */
+#menuToggle {
+    position: fixed;
+    top: 1.2rem;
+    right: 1.2rem;
+    z-index: 101;
+    background: var(--accent);
+    color: white;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    font-size: 1.8rem;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#menuToggle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 10px 30px rgba(255, 107, 0, 0.6);
+}
+
+@media (max-width: 768px) {
+    .lang-title {
+        font-size: 2.5rem;
+    }
+    
+    .lang-grid {
+        gap: 1rem;
+    }
+    
+    .lang-btn {
+        padding: 1rem 0.6rem;
+        font-size: 1rem;
+    }
+}

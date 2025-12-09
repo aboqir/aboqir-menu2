@@ -1,0 +1,266 @@
+<!-- 🌊 مطعم أبو قير - دليل الرفع والنشر 🌊 -->
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل الرفع - مطعم أبو قير</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(135deg, #000 0%, #1a1a2e 100%);
+            color: #fff;
+            font-family: 'Courier New', monospace;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(20, 20, 50, 0.9);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid #ff6b00;
+        }
+        h1 { color: #00ffff; margin-bottom: 1rem; text-align: center; }
+        h2 { color: #ff6b00; margin-top: 2rem; margin-bottom: 1rem; border-bottom: 2px solid #ff6b00; padding-bottom: 0.5rem; }
+        h3 { color: #00ffff; margin-top: 1.5rem; margin-bottom: 0.5rem; }
+        code {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            color: #00ff00;
+        }
+        .box {
+            background: rgba(255, 107, 0, 0.1);
+            border-left: 4px solid #ff6b00;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+        .success {
+            background: rgba(0, 255, 0, 0.1);
+            border-left: 4px solid #00ff00;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        .command {
+            background: #000;
+            border: 1px solid #00ff00;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        .step { margin: 1rem 0; }
+        a { color: #00ffff; text-decoration: underline; }
+        a:hover { color: #ff6b00; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 دليل الرفع والنشر</h1>
+        <h1>مطعم أبو قير - المنيو الإلكتروني</h1>
+
+        <div class="success">
+            <strong>✅ الموقع جاهز تماماً للنشر الفوري!</strong>
+            <p>يمكنك بدء الاستخدام الآن بدون أي مشاكل.</p>
+        </div>
+
+        <h2>📊 الخيار 1: التشغيل المحلي (Local)</h2>
+        
+        <h3>الطريقة الأولى: افتح الملف مباشرة</h3>
+        <div class="step">
+            <code>✓ انقر على ملف index.html</code><br>
+            سيفتح الموقع مباشرة في متصفحك
+        </div>
+
+        <h3>الطريقة الثانية: استخدام Live Server (VS Code)</h3>
+        <div class="command">
+1. اضغط كليك يمين على index.html<br>
+2. اختر "Open with Live Server"<br>
+3. سيفتح في http://localhost:5500
+        </div>
+
+        <h3>الطريقة الثالثة: Python Server</h3>
+        <div class="command">
+# Python 3
+python -m http.server 8000
+
+# ثم افتح: http://localhost:8000
+        </div>
+
+        <h2>🌐 الخيار 2: رفع على الويب</h2>
+
+        <h3>🟦 Netlify (الأسهل والأسرع)</h3>
+        <div class="step">
+            <strong>الخطوات:</strong>
+            <ol style="margin: 1rem 0 0 2rem;">
+                <li>اذهب إلى <a href="https://netlify.com" target="_blank">netlify.com</a></li>
+                <li>سجل دخول أو أنشئ حساب</li>
+                <li>اسحب مجلد المشروع كاملاً إلى منطقة الـ Drop</li>
+                <li>سينتهي الرفع في ثانية واحدة!</li>
+                <li>ستحصل على رابط مثل: <code>your-site.netlify.app</code></li>
+            </ol>
+        </div>
+
+        <div class="success">
+            ✅ يعمل بدون ملف <code>package.json</code> أو أي تكوين
+        </div>
+
+        <h3>▲ Vercel (سريع جداً)</h3>
+        <div class="step">
+            <strong>الخطوات:</strong>
+            <ol style="margin: 1rem 0 0 2rem;">
+                <li>اذهب إلى <a href="https://vercel.com" target="_blank">vercel.com</a></li>
+                <li>اضغط "Import Project"</li>
+                <li>اختر المجلد من جهازك أو من GitHub</li>
+                <li>اضغط Deploy</li>
+                <li>ستحصل على رابط في ثوانٍ</li>
+            </ol>
+        </div>
+
+        <h3>🐱 GitHub Pages (مجاني تماماً)</h3>
+        <div class="step">
+            <strong>الخطوات:</strong>
+            <ol style="margin: 1rem 0 0 2rem;">
+                <li>أنشئ Repository جديد على GitHub</li>
+                <li>رفع جميع الملفات</li>
+                <li>اذهب لـ Settings → Pages</li>
+                <li>اختر Branch: main</li>
+                <li>ستحصل على رابط: <code>username.github.io/repo-name</code></li>
+            </ol>
+        </div>
+
+        <h2>📝 قائمة الملفات المراد رفعها</h2>
+        <div class="box">
+            <strong>الملفات الضرورية:</strong>
+            <div style="margin: 1rem 0 0 2rem;">
+                ✓ index.html<br>
+                ✓ menu.html<br>
+                ✓ intro.js<br>
+                ✓ intro.css<br>
+                ✓ menu.js<br>
+                ✓ style.css<br>
+                ✓ dishes.js<br>
+                ✓ create-placeholders.js<br>
+                ✓ مجلد images/ (بجميع محتوياته)<br>
+                ✓ مجلد audio/ (بجميع ملفات الصوت)<br>
+            </div>
+        </div>
+
+        <h2>🔍 التحقق من الرفع</h2>
+        <div class="step">
+            <strong>بعد الرفع، تحقق من:</strong>
+            <ul style="margin: 1rem 0 0 2rem;">
+                <li>☑️ الصفحة تفتح بسلاسة</li>
+                <li>☑️ الفيديو الخلفي يحمل</li>
+                <li>☑️ الأزرار تعمل</li>
+                <li>☑️ الصوت يشتغل</li>
+                <li>☑️ الصور تظهر</li>
+                <li>☑️ الفلاتر تعمل</li>
+                <li>☑️ البوب أب يفتح</li>
+                <li>☑️ زر واتساب يعمل</li>
+            </ul>
+        </div>
+
+        <h2>⚙️ الإعدادات الأساسية</h2>
+
+        <h3>تغيير رقم واتساب</h3>
+        <div class="command">
+في ملف menu.html، البحث عن:
+&lt;a href="https://wa.me/20116491324"&gt;
+
+وتغيير الرقم 20116491324 برقمك الخاص
+        </div>
+
+        <h3>تخصيص العنوان</h3>
+        <div class="command">
+في index.html و menu.html، البحث عن:
+&lt;title&gt;مطعم أبو قير&lt;/title&gt;
+
+وتغييره حسب اسم مطعمك
+        </div>
+
+        <h2>📱 اختبر على الموبايل</h2>
+        <div class="step">
+            <strong>للتأكد من أن الموقع يعمل على الموبايل:</strong>
+            <ol style="margin: 1rem 0 0 2rem;">
+                <li>افتح الموقع في متصفح الموبايل</li>
+                <li>اختبر جميع الميزات</li>
+                <li>تأكد من سرعة التحميل</li>
+                <li>اختبر الصوت والفلاتر</li>
+            </ol>
+        </div>
+
+        <h2>🔐 معلومات الأمان</h2>
+        <div class="box">
+            ✅ الموقع آمن تماماً (بدون كود خطير)<br>
+            ✅ لا توجد قاعدة بيانات خارجية<br>
+            ✅ جميع البيانات محلية<br>
+            ✅ يمكن تشغيله بدون إنترنت (بعد التحميل)
+        </div>
+
+        <h2>📊 المراقبة بعد الرفع</h2>
+        <div class="step">
+            <strong>نصائح لمراقبة الموقع:</strong>
+            <ul style="margin: 1rem 0 0 2rem;">
+                <li>تحقق من السرعة باستخدام Google PageSpeed Insights</li>
+                <li>استخدم Google Analytics لتتبع الزوار</li>
+                <li>اختبر بشكل دوري على أجهزة مختلفة</li>
+                <li>حافظ على نسخة احتياطية من الملفات</li>
+            </ul>
+        </div>
+
+        <h2>❓ استكشاف الأخطاء</h2>
+
+        <h3>الموقع لا يحمل؟</h3>
+        <div class="step">
+            • تحقق من اتصالك بالإنترنت<br>
+            • تأكد من أن جميع الملفات قد رُفعت بشكل صحيح<br>
+            • حاول تحديث الصفحة (Ctrl+F5)
+        </div>
+
+        <h3>الصور لا تظهر؟</h3>
+        <div class="step">
+            • تأكد من رفع مجلد images/ كاملاً<br>
+            • تحقق من أسماء الملفات (حساسة لحالة الأحرف)<br>
+            • افتح أدوات المطور (F12) وتحقق من الأخطاء
+        </div>
+
+        <h3>الصوت لا يعمل؟</h3>
+        <div class="step">
+            • تأكد من تحميل ملفات audio/ بشكل صحيح<br>
+            • جرب على متصفح مختلف<br>
+            • افتح أدوات المطور وابحث عن الأخطاء
+        </div>
+
+        <h2>✨ الخطوات النهائية</h2>
+        <div class="success">
+            ✅ اختر منصة الرفع (Netlify/Vercel/GitHub)<br>
+            ✅ رفع جميع الملفات والمجلدات<br>
+            ✅ اختبر الموقع بالكامل<br>
+            ✅ شارك الرابط مع العملاء<br>
+            ✅ تابع الأداء والزوار
+        </div>
+
+        <h2>🎉 مبروك!</h2>
+        <div class="success">
+            الموقع جاهز الآن ويعمل على الويب!<br>
+            شارك الرابط مع الجميع واستقبل الطلبات! 🚀
+        </div>
+
+        <div style="text-align: center; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #ff6b00;">
+            <p style="color: #00ffff;">
+                <strong>📞 للطلب المباشر:</strong><br>
+                <a href="https://wa.me/20116491324" target="_blank" style="font-size: 1.2rem;">
+                    WhatsApp: اضغط هنا
+                </a>
+            </p>
+            <p style="margin-top: 1rem; color: #ff6b00;">
+                تم الإنشاء بحب ❤️ لمطعم أبو قير
+            </p>
+        </div>
+    </div>
+</body>
+</html>
